@@ -90,7 +90,7 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
 @media(max-width:560px){main{padding-bottom:230px}.beatbox{min-width:52px}}
 </style><meta name="theme-color" content="#070d1c"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regente"><style>#pgbox{display:none!important}</style></head><body><main>
 <header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 22 L19 7"/><circle cx="20.5" cy="5.5" r="2.2" fill="#fff" stroke="none"/><path d="M3 9c3-4 7-5 10-3" opacity=".6"/></svg></div>
-<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 16:23</span></div></div>
+<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 16:27</span></div></div>
 <div class="crono" title="Cronômetro de estudo"><div class="cr-t"><span id="crT">00:00</span><small id="crH">hoje: 0 min</small></div><button id="crGo" title="Iniciar / pausar">▶</button><button id="crZ" title="Zerar">↺</button><button id="crA" title="Despertar">⏰</button>
 <div class="crpop" id="crPop" hidden><b>Despertar depois de</b><div class="crq"><button data-m="5">5 min</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="20">20</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div>
 <label class="crin"><input type="number" id="crMin" min="1" max="600" step="1" placeholder="outro"> min <button id="crOk">OK</button></label><button id="crOff" class="croff">Sem alarme</button></div></div></header>
@@ -125,14 +125,14 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
  <p>O início de cada exercício pede um <b>gesto de antecipação</b> (o compasso de entrada do app faz esse papel), e todo exercício termina com um <b>corte</b> preparado no tempo anterior.</p>
  <p>Só passe ao exercício seguinte quando o anterior sair perfeito, sem hesitação. Use <b>Marcar como feito</b> para registrar os exercícios concluídos (o app marca sozinho quando você acerta 90% ou mais no <b>Bater junto</b> do exercício inteiro). <b>Só pendentes</b> esconde os já feitos.</p>
  <p>O <b>cronômetro</b> no alto (▶ inicia, ⏸ pausa, ↺ zera) marca o tempo de estudo. Embaixo dele aparece o total estudado hoje. Em <b>⏰</b> você escolhe depois de quantos minutos ele desperta: o mostrador passa a contar o tempo que falta e, no fim, toca um alarme (e vibra no celular). Toque no cronômetro para silenciar.</p>
- <p>Os botões <b>+5 e +10</b> ao lado do andamento sobem o ♩ de uma vez (até 240).</p>
+ <p>Os botões <b>−10 −5 +5 +10</b> ao lado do andamento mudam o ♩ de uma vez (de 30 a 240).</p>
 </div></details>
 <div id="lb" hidden></div>
 </main>
 <nav class="dock"><div class="dockin">
  <div class="dr1"><button id="listen" title="Ouvir">▶</button><button id="clap">👏 Bater junto</button><div class="beatbox" id="bbox"><div><span id="bnum">–</span><small id="bts"></small></div></div><button id="stop" title="Parar">■</button></div>
  <div class="dr2"><div class="bpm">♩ = <input type="range" id="bpm" min="30" max="240" value="60"> <b id="bv">60</b></div>
- <div class="bstep" title="Aumentar o andamento"><button data-d="5">+5</button><button data-d="10">+10</button></div>
+ <div class="bstep" title="Mudar o andamento"><button data-d="-10">−10</button><button data-d="-5">−5</button><button data-d="5">+5</button><button data-d="10">+10</button></div>
  <label class="chip">Som <select id="snd"><option value="both">figuras + metrônomo</option><option value="fig">só figuras</option><option value="met">só metrônomo</option></select></label>
  <label class="chip">Pulso <select id="pulse"><option value="beat">tempos</option><option value="eighth">colcheias</option></select></label>
  <label class="chip" id="relc" title="Relação entre compassos simples e compostos neste exercício">Simples↔composto <select id="rel"><option value="eighth">♪ = ♪</option><option value="beat">♩ = ♩.</option></select></label>
@@ -369,7 +369,7 @@ const pad=$("pad");pad.addEventListener("pointerdown",e=>{e.preventDefault();if(
 addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT"&&e.target.type!=="range"&&e.target.type!=="checkbox")return;
  if(e.code==="Space"){e.preventDefault();if(mode==="clap")tap();else run("clap")}else if(e.key==="ArrowRight"&&!mode)pick(cur+1);else if(e.key==="ArrowLeft"&&!mode)pick(cur-1);else if(e.key==="Escape")stop()});
 function bpmLabel(){$("bv").innerHTML=bpm()+`<small> ♪ ${bpm()*2}</small>`}
-document.querySelectorAll(".bstep button").forEach(b=>b.onclick=()=>{const r=$("bpm"),v=Math.min(+r.max,bpm()+ +b.dataset.d);if(v===bpm())return;r.value=v;bpmLabel();store.set("bpm",v);if(mode){const m=mode;run(m)}});
+document.querySelectorAll(".bstep button").forEach(b=>b.onclick=()=>{const r=$("bpm"),v=Math.max(+r.min,Math.min(+r.max,bpm()+ +b.dataset.d));if(v===bpm())return;r.value=v;bpmLabel();store.set("bpm",v);if(mode){const m=mode;run(m)}});
 $("bpm").oninput=()=>{bpmLabel();store.set("bpm",bpm())};$("bpm").onchange=()=>{if(mode){const m=mode;run(m)}};
 $("zoom").oninput=e=>setZoom(+e.target.value);$("zOut").onclick=()=>setZoom(ZOOM*100-5);$("zIn").onclick=()=>setZoom(ZOOM*100+5);
 $("rel").addEventListener("change",()=>{stop();const r=store.get("rel",{});r[EX[cur].n]=$("rel").value;store.set("rel",r)});
