@@ -73,10 +73,16 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
 #sv .bh{opacity:0;transition:opacity .08s}#sv .bh.on{opacity:.17}
 #sv .ok{color:#1f9d55}#sv .bad{color:#d43d1a}#sv .pill{cursor:pointer}
 [hidden]{display:none!important}
+.top{flex-wrap:wrap}.top>div:nth-child(2){flex:1;min-width:200px}
+.crono{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px 6px 6px 14px;flex:none}
+.cr-t{display:flex;flex-direction:column;line-height:1.1;min-width:5.2em}.cr-t span{font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--fg)}.cr-t small{color:var(--mut);font-size:.68rem}
+.crono button{width:36px;height:36px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.07);color:var(--fg);cursor:pointer;font-size:.95rem}
+.crono.on{border-color:var(--or2);box-shadow:0 0 0 3px rgba(59,125,221,.18)}.crono.on #crGo{background:linear-gradient(135deg,var(--or2),var(--or));border-color:transparent;color:#fff}
 @media(max-width:560px){main{padding-bottom:230px}.beatbox{min-width:52px}}
 </style><meta name="theme-color" content="#070d1c"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regente"><style>#pgbox{display:none!important}</style></head><body><main>
 <header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 22 L19 7"/><circle cx="20.5" cy="5.5" r="2.2" fill="#fff" stroke="none"/><path d="M3 9c3-4 7-5 10-3" opacity=".6"/></svg></div>
-<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 15:41</span></div></div></header>
+<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 15:48</span></div></div>
+<div class="crono" title="Cronômetro de estudo"><div class="cr-t"><span id="crT">00:00</span><small id="crH">hoje: 0 min</small></div><button id="crGo" title="Iniciar / pausar">▶</button><button id="crZ" title="Zerar">↺</button></div></header>
 
 <section class="card">
  <div class="exhead"><span class="lab" id="capLab">Capítulo 1 · exercício</span><div class="nav"><button id="prev" title="Anterior">‹</button><button id="next" title="Próximo">›</button></div></div>
@@ -107,6 +113,7 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
  <p>Nos compassos assimétricos (5/8, 7/8, 5/4…) o app mostra acima do compasso o agrupamento usado (ex.: <b>2+2+3</b>). Se você reger outra subdivisão, anote-a — o livro recomenda escrever as subdivisões acima da pauta.</p>
  <p>O início de cada exercício pede um <b>gesto de antecipação</b> (o compasso de entrada do app faz esse papel), e todo exercício termina com um <b>corte</b> preparado no tempo anterior.</p>
  <p>Só passe ao exercício seguinte quando o anterior sair perfeito, sem hesitação. Use <b>Marcar como feito</b> para registrar os exercícios concluídos (o app marca sozinho quando você acerta 90% ou mais no <b>Bater junto</b> do exercício inteiro). <b>Só pendentes</b> esconde os já feitos.</p>
+ <p>O <b>cronômetro</b> no alto (▶ inicia, ⏸ pausa, ↺ zera) marca o tempo de estudo. Embaixo dele aparece o total estudado hoje.</p>
 </div></details>
 <div id="lb" hidden></div>
 </main>
@@ -317,6 +324,16 @@ $("score").addEventListener("click",ev=>{const p=ev.target.closest(".pill");if(p
  $("res").textContent=SEL?(SEL.a===SEL.b?"Toque em outro compasso para formar um trecho. Ative “Repetir” para tocar em loop.":"Trecho selecionado. Ative “Repetir” para tocar em loop."):""});
 $("selx").onclick=e=>{e.stopPropagation();e.preventDefault();setSel(null);$("res").textContent=""};
 $("prev").onclick=()=>pick(cur-1);$("next").onclick=()=>pick(cur+1);
+(function(){const day=()=>new Date().toISOString().slice(0,10);let C=store.get("crono",{acc:0,t0:null});
+ const el=()=>C.acc+(C.t0?Date.now()-C.t0:0);
+ const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60,p=n=>String(n).padStart(2,"0");return(h?h+":":"")+p(m)+":"+p(x)};
+ let last=Date.now();
+ function tick(){const now=Date.now();if(C.t0){const H=store.get("hoje",{});const d=day();H[d]=(H[d]||0)+(now-last);for(const k in H)if(k!==d)delete H[k];store.set("hoje",H)}last=now;
+  $("crT").textContent=fmt(el());const h=(store.get("hoje",{})[day()]||0);$("crH").textContent="hoje: "+(h<3600000?Math.floor(h/60000)+" min":Math.floor(h/3600000)+" h "+Math.floor(h/60000)%60+" min");
+  $("crGo").textContent=C.t0?"⏸":"▶";document.querySelector(".crono").classList.toggle("on",!!C.t0)}
+ $("crGo").onclick=()=>{if(C.t0){C.acc+=Date.now()-C.t0;C.t0=null}else{C.t0=Date.now();last=Date.now()}store.set("crono",C);tick()};
+ $("crZ").onclick=()=>{C={acc:0,t0:C.t0?Date.now():null};store.set("crono",C);tick()};
+ if(C.t0)last=Date.now();setInterval(tick,1000);tick()})();
 $("feito").onclick=()=>{const n=EX[cur].n;setFeito(n,!feitos().includes(n))};$("pend").checked=store.get("pend",false);$("pend").onchange=()=>{store.set("pend",$("pend").checked);fillEx()};
 $("listen").onclick=()=>{if(mode==="listen")stop();else run("listen")};
 $("clap").onclick=()=>{if(mode==="clap"){stop()}else{$("res").textContent="Bata junto no botão grande ou na barra de espaço…";run("clap")}};
