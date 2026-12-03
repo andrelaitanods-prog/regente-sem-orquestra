@@ -77,12 +77,23 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
 .crono{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:6px 6px 6px 14px;flex:none}
 .cr-t{display:flex;flex-direction:column;line-height:1.1;min-width:5.2em}.cr-t span{font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums;color:var(--fg)}.cr-t small{color:var(--mut);font-size:.68rem}
 .crono button{width:36px;height:36px;border-radius:12px;border:1px solid var(--bd);background:rgba(255,255,255,.07);color:var(--fg);cursor:pointer;font-size:.95rem}
+.crono{position:relative}.crono #crA.set{background:rgba(59,125,221,.3);border-color:var(--or2)}
+.crpop{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:260px;background:#0c1630;border:1px solid var(--bd);border-radius:18px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:9px;font-size:.84rem}
+@media(max-width:560px){.crpop{left:0;right:auto}}
+.crpop b{color:var(--or3);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}.crq{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.crpop button{width:auto;height:auto;padding:7px 4px;font:inherit;font-size:.8rem;font-weight:700;border-radius:10px}
+.crin{display:flex;align-items:center;gap:7px;color:var(--mut)}.crin input{width:74px;font:inherit;color:var(--fg);background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}.crin button{padding:7px 12px!important}
+.crpop .croff{color:var(--mut)}
+.crono.ring{animation:ring .5s infinite alternate;border-color:#ffb347}@keyframes ring{to{background:rgba(255,179,71,.35)}}
+.bstep{display:flex;gap:5px}.bstep button{font:inherit;font-size:.76rem;font-weight:750;color:var(--or3);background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:10px;padding:5px 8px;cursor:pointer;font-variant-numeric:tabular-nums}.bstep button:active{background:rgba(59,125,221,.35)}
 .crono.on{border-color:var(--or2);box-shadow:0 0 0 3px rgba(59,125,221,.18)}.crono.on #crGo{background:linear-gradient(135deg,var(--or2),var(--or));border-color:transparent;color:#fff}
 @media(max-width:560px){main{padding-bottom:230px}.beatbox{min-width:52px}}
 </style><meta name="theme-color" content="#070d1c"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regente"><style>#pgbox{display:none!important}</style></head><body><main>
 <header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 22 L19 7"/><circle cx="20.5" cy="5.5" r="2.2" fill="#fff" stroke="none"/><path d="M3 9c3-4 7-5 10-3" opacity=".6"/></svg></div>
-<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 15:48</span></div></div>
-<div class="crono" title="Cronômetro de estudo"><div class="cr-t"><span id="crT">00:00</span><small id="crH">hoje: 0 min</small></div><button id="crGo" title="Iniciar / pausar">▶</button><button id="crZ" title="Zerar">↺</button></div></header>
+<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 16:13</span></div></div>
+<div class="crono" title="Cronômetro de estudo"><div class="cr-t"><span id="crT">00:00</span><small id="crH">hoje: 0 min</small></div><button id="crGo" title="Iniciar / pausar">▶</button><button id="crZ" title="Zerar">↺</button><button id="crA" title="Despertar">⏰</button>
+<div class="crpop" id="crPop" hidden><b>Despertar depois de</b><div class="crq"><button data-m="5">5 min</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="20">20</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div>
+<label class="crin"><input type="number" id="crMin" min="1" max="600" step="1" placeholder="outro"> min <button id="crOk">OK</button></label><button id="crOff" class="croff">Sem alarme</button></div></div></header>
 
 <section class="card">
  <div class="exhead"><span class="lab" id="capLab">Capítulo 1 · exercício</span><div class="nav"><button id="prev" title="Anterior">‹</button><button id="next" title="Próximo">›</button></div></div>
@@ -113,13 +124,15 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
  <p>Nos compassos assimétricos (5/8, 7/8, 5/4…) o app mostra acima do compasso o agrupamento usado (ex.: <b>2+2+3</b>). Se você reger outra subdivisão, anote-a — o livro recomenda escrever as subdivisões acima da pauta.</p>
  <p>O início de cada exercício pede um <b>gesto de antecipação</b> (o compasso de entrada do app faz esse papel), e todo exercício termina com um <b>corte</b> preparado no tempo anterior.</p>
  <p>Só passe ao exercício seguinte quando o anterior sair perfeito, sem hesitação. Use <b>Marcar como feito</b> para registrar os exercícios concluídos (o app marca sozinho quando você acerta 90% ou mais no <b>Bater junto</b> do exercício inteiro). <b>Só pendentes</b> esconde os já feitos.</p>
- <p>O <b>cronômetro</b> no alto (▶ inicia, ⏸ pausa, ↺ zera) marca o tempo de estudo. Embaixo dele aparece o total estudado hoje.</p>
+ <p>O <b>cronômetro</b> no alto (▶ inicia, ⏸ pausa, ↺ zera) marca o tempo de estudo. Embaixo dele aparece o total estudado hoje. Em <b>⏰</b> você escolhe depois de quantos minutos ele desperta: o mostrador passa a contar o tempo que falta e, no fim, toca um alarme (e vibra no celular). Toque no cronômetro para silenciar.</p>
+ <p>Os botões <b>+5 +10 +20 +50</b> ao lado do andamento sobem o ♩ de uma vez (até 240).</p>
 </div></details>
 <div id="lb" hidden></div>
 </main>
 <nav class="dock"><div class="dockin">
  <div class="dr1"><button id="listen" title="Ouvir">▶</button><button id="clap">👏 Bater junto</button><div class="beatbox" id="bbox"><div><span id="bnum">–</span><small id="bts"></small></div></div><button id="stop" title="Parar">■</button></div>
- <div class="dr2"><div class="bpm">♩ = <input type="range" id="bpm" min="30" max="160" value="60"> <b id="bv">60</b></div>
+ <div class="dr2"><div class="bpm">♩ = <input type="range" id="bpm" min="30" max="240" value="60"> <b id="bv">60</b></div>
+ <div class="bstep" title="Aumentar o andamento"><button data-d="5">+5</button><button data-d="10">+10</button><button data-d="20">+20</button><button data-d="50">+50</button></div>
  <label class="chip">Som <select id="snd"><option value="both">figuras + metrônomo</option><option value="fig">só figuras</option><option value="met">só metrônomo</option></select></label>
  <label class="chip">Pulso <select id="pulse"><option value="beat">tempos</option><option value="eighth">colcheias</option></select></label>
  <label class="chip" id="relc" title="Relação entre compassos simples e compostos neste exercício">Simples↔composto <select id="rel"><option value="eighth">♪ = ♪</option><option value="beat">♩ = ♩.</option></select></label>
@@ -324,15 +337,29 @@ $("score").addEventListener("click",ev=>{const p=ev.target.closest(".pill");if(p
  $("res").textContent=SEL?(SEL.a===SEL.b?"Toque em outro compasso para formar um trecho. Ative “Repetir” para tocar em loop.":"Trecho selecionado. Ative “Repetir” para tocar em loop."):""});
 $("selx").onclick=e=>{e.stopPropagation();e.preventDefault();setSel(null);$("res").textContent=""};
 $("prev").onclick=()=>pick(cur-1);$("next").onclick=()=>pick(cur+1);
-(function(){const day=()=>new Date().toISOString().slice(0,10);let C=store.get("crono",{acc:0,t0:null});
+(function(){const day=()=>new Date().toISOString().slice(0,10);let C=store.get("crono",{acc:0,t0:null});let A=store.get("alarme",0),fired=false,ringT=null,AC=null;
  const el=()=>C.acc+(C.t0?Date.now()-C.t0:0);
  const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60,p=n=>String(n).padStart(2,"0");return(h?h+":":"")+p(m)+":"+p(x)};
  let last=Date.now();
  function tick(){const now=Date.now();if(C.t0){const H=store.get("hoje",{});const d=day();H[d]=(H[d]||0)+(now-last);for(const k in H)if(k!==d)delete H[k];store.set("hoje",H)}last=now;
   $("crT").textContent=fmt(el());const h=(store.get("hoje",{})[day()]||0);$("crH").textContent="hoje: "+(h<3600000?Math.floor(h/60000)+" min":Math.floor(h/3600000)+" h "+Math.floor(h/60000)%60+" min");
+  if(A){const r=A*60000-el();if(r<=0&&C.t0&&!fired){fired=true;C.acc=A*60000;C.t0=null;store.set("crono",C);ring()}$("crT").textContent=(r>0?"":"")+fmt(Math.max(0,r));$("crT").title="Faltam (alarme em "+A+" min)"}
+  $("crA").classList.toggle("set",!!A);$("crA").title=A?"Alarme em "+A+" min (tocar para mudar)":"Despertar";
   $("crGo").textContent=C.t0?"⏸":"▶";document.querySelector(".crono").classList.toggle("on",!!C.t0)}
- $("crGo").onclick=()=>{if(C.t0){C.acc+=Date.now()-C.t0;C.t0=null}else{C.t0=Date.now();last=Date.now()}store.set("crono",C);tick()};
- $("crZ").onclick=()=>{C={acc:0,t0:C.t0?Date.now():null};store.set("crono",C);tick()};
+ function beep(t,f){const o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.setValueAtTime(.18,t+.11);g.gain.linearRampToValueAtTime(0,t+.13);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.15)}
+ function unlock(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}}
+ function ring(){const box=document.querySelector(".crono");box.classList.add("ring");try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400,600,400,200,400,200,400])}catch(e){}
+  let n=0;const burst=()=>{if(!AC||n>=8){if(n>=8)stopRing();return}const t=AC.currentTime+.05;for(let k=0;k<4;k++)beep(t+k*.18,k%2?1568:1175);n++};unlock();burst();ringT=setInterval(burst,1500)}
+ function stopRing(){clearInterval(ringT);ringT=null;document.querySelector(".crono").classList.remove("ring")}
+ document.querySelector(".crono").addEventListener("click",e=>{if(ringT&&e.target.id!=="crA")stopRing()},true);
+ $("crA").onclick=e=>{e.stopPropagation();if(ringT)stopRing();const p=$("crPop");p.hidden=!p.hidden;if(!p.hidden)$("crMin").value=A&&![5,10,15,20,30,45,60].includes(A)?A:""};
+ const setA=m=>{A=m;fired=false;store.set("alarme",A);$("crPop").hidden=true;if(A&&el()>=A*60000){C={acc:0,t0:C.t0?Date.now():null};store.set("crono",C)}tick()};
+ document.querySelectorAll(".crq button").forEach(b=>b.onclick=()=>setA(+b.dataset.m));
+ $("crOk").onclick=e=>{e.preventDefault();const v=Math.round(+$("crMin").value);if(v>=1)setA(Math.min(600,v))};$("crMin").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("crOk").click()}};
+ $("crOff").onclick=()=>setA(0);
+ document.addEventListener("click",e=>{if(!e.target.closest(".crono"))$("crPop").hidden=true});
+ $("crGo").onclick=()=>{unlock();if(ringT)stopRing();if(!C.t0&&A&&el()>=A*60000){C={acc:0,t0:null};fired=false}if(C.t0){C.acc+=Date.now()-C.t0;C.t0=null}else{C.t0=Date.now();last=Date.now()}store.set("crono",C);tick()};
+ $("crZ").onclick=()=>{fired=false;if(ringT)stopRing();C={acc:0,t0:C.t0?Date.now():null};store.set("crono",C);tick()};
  if(C.t0)last=Date.now();setInterval(tick,1000);tick()})();
 $("feito").onclick=()=>{const n=EX[cur].n;setFeito(n,!feitos().includes(n))};$("pend").checked=store.get("pend",false);$("pend").onchange=()=>{store.set("pend",$("pend").checked);fillEx()};
 $("listen").onclick=()=>{if(mode==="listen")stop();else run("listen")};
@@ -342,6 +369,7 @@ const pad=$("pad");pad.addEventListener("pointerdown",e=>{e.preventDefault();if(
 addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT"&&e.target.type!=="range"&&e.target.type!=="checkbox")return;
  if(e.code==="Space"){e.preventDefault();if(mode==="clap")tap();else run("clap")}else if(e.key==="ArrowRight"&&!mode)pick(cur+1);else if(e.key==="ArrowLeft"&&!mode)pick(cur-1);else if(e.key==="Escape")stop()});
 function bpmLabel(){$("bv").innerHTML=bpm()+`<small> ♪ ${bpm()*2}</small>`}
+document.querySelectorAll(".bstep button").forEach(b=>b.onclick=()=>{const r=$("bpm"),v=Math.min(+r.max,bpm()+ +b.dataset.d);if(v===bpm())return;r.value=v;bpmLabel();store.set("bpm",v);if(mode){const m=mode;run(m)}});
 $("bpm").oninput=()=>{bpmLabel();store.set("bpm",bpm())};$("bpm").onchange=()=>{if(mode){const m=mode;run(m)}};
 $("zoom").oninput=e=>setZoom(+e.target.value);$("zOut").onclick=()=>setZoom(ZOOM*100-5);$("zIn").onclick=()=>setZoom(ZOOM*100+5);
 $("rel").addEventListener("change",()=>{stop();const r=store.get("rel",{});r[EX[cur].n]=$("rel").value;store.set("rel",r)});
