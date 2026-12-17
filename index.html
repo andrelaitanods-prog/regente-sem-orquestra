@@ -84,16 +84,21 @@ input[type=range]{flex:1;accent-color:var(--or);height:6px}
 .crpop button{width:auto;height:auto;padding:7px 4px;font:inherit;font-size:.8rem;font-weight:700;border-radius:10px}
 .crin{display:flex;align-items:center;gap:7px;color:var(--mut)}.crin input{width:74px;font:inherit;color:var(--fg);background:rgba(0,0,0,.35);border:1px solid var(--bd);border-radius:10px;padding:6px 8px}.crin button{padding:7px 12px!important}
 .crpop .croff{color:var(--mut)}
+.instb{font:inherit;font-weight:750;font-size:.86rem;color:#fff;cursor:pointer;border:0;border-radius:14px;padding:11px 16px;background:linear-gradient(135deg,#3b7ddd,#2a63ba);flex:none}
+.instbox{position:fixed;inset:0;z-index:50;background:rgba(3,7,18,.78);display:grid;place-items:center;padding:16px}
+.instin{width:100%;max-width:380px;background:#0c1630;border:1px solid var(--bd);border-radius:22px;padding:20px}.instin>b{font-size:1.05rem}.instin ol{padding-left:1.3em;margin:12px 0 18px}.instin li{margin:.5em 0}
 .crono.ring{animation:ring .5s infinite alternate;border-color:#ffb347}@keyframes ring{to{background:rgba(255,179,71,.35)}}
 .bstep{display:flex;gap:5px}.bstep button{font:inherit;font-size:.76rem;font-weight:750;color:var(--or3);background:rgba(255,255,255,.07);border:1px solid var(--bd);border-radius:10px;padding:5px 8px;cursor:pointer;font-variant-numeric:tabular-nums}.bstep button:active{background:rgba(59,125,221,.35)}
 .crono.on{border-color:var(--or2);box-shadow:0 0 0 3px rgba(59,125,221,.18)}.crono.on #crGo{background:linear-gradient(135deg,var(--or2),var(--or));border-color:transparent;color:#fff}
 @media(max-width:560px){main{padding-bottom:230px}.beatbox{min-width:52px}}
 </style><meta name="theme-color" content="#070d1c"><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Regente"><style>#pgbox{display:none!important}</style></head><body><main>
 <header class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 22 L19 7"/><circle cx="20.5" cy="5.5" r="2.2" fill="#fff" stroke="none"/><path d="M3 9c3-4 7-5 10-3" opacity=".6"/></svg></div>
-<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 03/12 16:27</span></div></div>
+<div><h1>Regente sem Orquestra</h1><div class="sub">Exercícios do livro de Rinaldi, De Luca, Nery e Vazzoler (orient. Roberto Tibiriçá) · <span title="versão do arquivo">v. 17/12 16:24</span></div></div>
 <div class="crono" title="Cronômetro de estudo"><div class="cr-t"><span id="crT">00:00</span><small id="crH">hoje: 0 min</small></div><button id="crGo" title="Iniciar / pausar">▶</button><button id="crZ" title="Zerar">↺</button><button id="crA" title="Despertar">⏰</button>
 <div class="crpop" id="crPop" hidden><b>Despertar depois de</b><div class="crq"><button data-m="5">5 min</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="20">20</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div>
-<label class="crin"><input type="number" id="crMin" min="1" max="600" step="1" placeholder="outro"> min <button id="crOk">OK</button></label><button id="crOff" class="croff">Sem alarme</button></div></div></header>
+<label class="crin"><input type="number" id="crMin" min="1" max="600" step="1" placeholder="outro"> min <button id="crOk">OK</button></label><button id="crOff" class="croff">Sem alarme</button></div></div>
+<button id="inst_" class="instb">⬇ Instalar app</button></header>
+<div id="instBox" class="instbox" hidden><div class="instin"><b id="instT"></b><ol id="instL"></ol><button id="instX" class="instb">Entendi</button></div></div>
 
 <section class="card">
  <div class="exhead"><span class="lab" id="capLab">Capítulo 1 · exercício</span><div class="nav"><button id="prev" title="Anterior">‹</button><button id="next" title="Próximo">›</button></div></div>
@@ -361,6 +366,21 @@ $("prev").onclick=()=>pick(cur-1);$("next").onclick=()=>pick(cur+1);
  $("crGo").onclick=()=>{unlock();if(ringT)stopRing();if(!C.t0&&A&&el()>=A*60000){C={acc:0,t0:null};fired=false}if(C.t0){C.acc+=Date.now()-C.t0;C.t0=null}else{C.t0=Date.now();last=Date.now()}store.set("crono",C);tick()};
  $("crZ").onclick=()=>{fired=false;if(ringT)stopRing();C={acc:0,t0:C.t0?Date.now():null};store.set("crono",C);tick()};
  if(C.t0)last=Date.now();setInterval(tick,1000);tick()})();
+(function(){const SITE="https://andrelaitanods-prog.github.io/regente-sem-orquestra/",b=$("inst_"),box=$("instBox");let ev=null;
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),andr=/Android/.test(ua),ff=/Firefox/.test(ua),sam=/SamsungBrowser/.test(ua);
+ const dentro=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const show=()=>{b.hidden=dentro()};show();matchMedia("(display-mode: standalone)").addEventListener("change",show);
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;show()});
+ addEventListener("appinstalled",()=>{ev=null;b.hidden=true});
+ const passos=(t,l)=>{$("instT").textContent=t;$("instL").replaceChildren(...l.map(x=>{const i=document.createElement("li");i.textContent=x;return i}));box.hidden=false};
+ b.onclick=async()=>{
+  if(location.protocol==="file:"){window.open(SITE,"_blank");return}
+  if(ev){const e=ev;ev=null;e.prompt();await e.userChoice;return}
+  if(ios)passos("Instalar no iPhone ou iPad",["Abra esta página no Safari.","Toque em Compartilhar (quadrado com a seta para cima).","Escolha “Adicionar à Tela de Início” e confirme."]);
+  else if(andr)passos("Instalar no celular",[(ff||sam)?"Abra o menu do navegador.":"Toque em ⋮, no canto do Chrome.","Escolha “Instalar app” ou “Adicionar à tela inicial”.","Se não aparecer, o app pode já estar instalado: procure “Regente” entre os aplicativos."]);
+  else if(ff)passos("Instalar no computador",["O Firefox pode não oferecer a instalação. Abra o Chrome ou o Edge.","Entre em "+SITE.replace("https://",""),"Clique em “Instalar app”, aqui no alto da página."]);
+  else passos("Instalar no computador",["Clique no ícone de instalar, à direita na barra de endereço.","Ou abra o menu do navegador e procure “Instalar Regente sem Orquestra”.","Se não aparecer, o app pode já estar instalado: procure “Regente” no menu Iniciar."])};
+ $("instX").onclick=()=>{box.hidden=true};box.onclick=e=>{if(e.target===box)box.hidden=true}})();
 $("feito").onclick=()=>{const n=EX[cur].n;setFeito(n,!feitos().includes(n))};$("pend").checked=store.get("pend",false);$("pend").onchange=()=>{store.set("pend",$("pend").checked);fillEx()};
 $("listen").onclick=()=>{if(mode==="listen")stop();else run("listen")};
 $("clap").onclick=()=>{if(mode==="clap"){stop()}else{$("res").textContent="Bata junto no botão grande ou na barra de espaço…";run("clap")}};
